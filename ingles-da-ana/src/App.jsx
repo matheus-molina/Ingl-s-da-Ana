@@ -1,26 +1,55 @@
+import { useState } from 'react'
 import './App.css'
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
   return (
     <div className="app">
       <header className="header">
-        <a href="#inicio" className="logo">
-          <img src="/logo.png" alt="Inglês da Ana" />
-        </a>
 
-        <nav className="navbar">
-          <a href="#inicio">Início</a>
-          <a href="#sobre">Sobre mim</a>
-          <a href="#cursos">Cursos</a>
-          <a href="#metodologia">Metodologia</a>
-          <a href="#depoimentos">Depoimentos</a>
-          <a href="#faq">FAQ</a>
-        </nav>
+  <a href="#inicio" className="logo"
+    onClick={() => setMenuOpen(false)}>
+    <img src="/logo.png" alt="Inglês da Ana" />
+  </a>
 
-        <a href="#contato" className="btn-primary">
-          Comece agora
-        </a>
-      </header>
+  <button
+    type="button"
+    className={`menu-toggle ${menuOpen ? 'active' : ''}`}
+    onClick={() => setMenuOpen(!menuOpen)}
+    aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+    aria-expanded={menuOpen}
+    aria-controls="main-nav"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    id="main-nav"
+    className={`navbar ${menuOpen ? 'open' : ''}`}
+  >
+    <a href="#inicio" onClick={() => setMenuOpen(false)}>Início</a>
+    <a href="#sobre" onClick={() => setMenuOpen(false)}>Sobre mim</a>
+    <a href="#cursos" onClick={() => setMenuOpen(false)}>Cursos</a>
+    <a href="#metodologia" onClick={() => setMenuOpen(false)}>Metodologia</a>
+    <a href="#depoimentos" onClick={() => setMenuOpen(false)}>Depoimentos</a>
+    <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+
+    <a
+      href="#contato"
+      className="btn-primary mobile-cta"
+      onClick={() => setMenuOpen(false)}
+    >
+      Comece agora
+    </a>
+  </nav>
+
+  <a href="#contato" className="btn-primary desktop-cta">
+    Comece agora
+  </a>
+
+</header>
 
       <main>
         <section className="hero" id="inicio">
